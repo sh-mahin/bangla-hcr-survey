@@ -20,6 +20,9 @@ The test images do not contain their labels, so the test accuracy of 96.27% is n
 
 We run the released version, the same setup with the HOG + LBP features the paper describes, and a corrected version in which training rows get a KNN guess from a model that never saw them (`--knn-column oof`).
 
+## A limit of the paper's test
+NumtaDB's makers split the data so that no writer appears in both training and testing. The paper (and so we) use only the `training-*` folders and split them at random, so the same writer can be in both parts. This can make 96.27% look better than it would be on new writers.
+
 ## Results on NumtaDB
 Not run yet. To be filled from the notebook's logs.
 
@@ -50,7 +53,7 @@ What this shows:
 - Test accuracies differ by about 1 point between versions. With 1,200 test images and one seed, that is too small to rank them.
 
 ## Run it
-Open `fusionnet_kaggle.ipynb` in Kaggle and follow its first cell. Or locally:
+Upload `fusionnet_colab.ipynb` to Google Colab and follow its first cell. No Kaggle account is needed. Or locally:
 
     python fusionnet.py --numtadb PATH --features cnn --knn-column label
 

@@ -81,6 +81,18 @@ def load_npz(files):
     return np.array(images, dtype="float32"), np.array(labels)
 
 
+def saved_or_compute(path, compute):
+    """Load an array from path if it is there, otherwise compute it and save it."""
+    if path and os.path.exists(path):
+        print("loaded from", path)
+        return np.load(path)
+    array = compute()
+    if path:
+        np.save(path + ".part.npy", array)
+        os.replace(path + ".part.npy", path)
+    return array
+
+
 # ---------------------------------------------------------------- features
 def hog_lbp(image):
     """HOG = directions of strokes (1296 numbers). LBP = histogram of local texture (9)."""
@@ -145,13 +157,22 @@ def main():
     ap.add_argument("--limit", type=int, help="use only this many images")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="results")
+    ap.add_argument("--cache", help="folder for prepared images and slow KNN results, so later runs reuse them")
     args = ap.parse_args()
     if bool(args.numtadb) == bool(args.npz):
         ap.error("give exactly one of --numtadb or --npz")
     keras.utils.set_random_seed(args.seed)
     start = time.time()
 
-    images, labels = load_numtadb(args.numtadb) if args.numtadb else load_npz(args.npz)
+    images_file = os.path.join(args.cache, "numtadb_28x28.npz") if args.cache else None
+    if images_file and os.path.exists(images_file):
+        with np.load(images_file) as saved:
+            images, labels = saved["images"], saved["labels"]
+    else:
+        images, labels = load_numtadb(args.numtadb) if args.numtadb else load_npz(args.npz)
+        if images_file:
+            np.savez_compressed(images_file + ".part.npz", images=images, labels=labels)
+            os.replace(images_file + ".part.npz", images_file)
     if args.limit and args.limit < len(labels):
         images, _, labels, _ = train_test_split(images, labels, train_size=args.limit,
                                                 random_state=args.seed, stratify=labels)
@@ -170,9 +191,12 @@ def main():
     scaler = StandardScaler().fit(f_train)
     f_train, f_test = scaler.transform(f_train), scaler.transform(f_test)
 
-    # Step 2: KNN guess for the test rows
+    # Step 2: KNN guess for the test rows. HOG + LBP features are the same in every run,
+    # so their slow KNN results can be reused. CNN features change with each training.
+    reuse = args.cache and args.features == "hoglbp" and not args.limit
+    file = lambda name: os.path.join(args.cache, name) if reuse else None
     knn = KNeighborsClassifier(n_jobs=-1, **KNN).fit(f_train, y_train)
-    knn_test = knn.predict(f_test)
+    knn_test = saved_or_compute(file("hoglbp_knn_test.npy"), lambda: knn.predict(f_test))
     result["knn_alone_test_accuracy"] = accuracy_score(y_test, knn_test)
     print("KNN alone, test accuracy:", round(result["knn_alone_test_accuracy"], 4), flush=True)
 
@@ -180,9 +204,12 @@ def main():
     if args.knn_column == "none":
         z_train, z_test = f_train, f_test
     else:
-        column = y_train if args.knn_column == "label" else cross_val_predict(
-            KNeighborsClassifier(n_jobs=-1, **KNN), f_train, y_train,
-            cv=StratifiedKFold(5, shuffle=True, random_state=0))
+        if args.knn_column == "label":
+            column = y_train
+        else:
+            column = saved_or_compute(file("hoglbp_knn_train.npy"), lambda: cross_val_predict(
+                KNeighborsClassifier(n_jobs=-1, **KNN), f_train, y_train,
+                cv=StratifiedKFold(5, shuffle=True, random_state=0)))
         z_train = np.hstack([f_train, column.reshape(-1, 1)])
         z_test = np.hstack([f_test, knn_test.reshape(-1, 1)])
 

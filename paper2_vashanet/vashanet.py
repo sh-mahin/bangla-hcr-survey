@@ -145,28 +145,31 @@ def main():
     model = build_vashanet(args.size)
     model.summary()
     model.compile(keras.optimizers.Adam(args.lr), "sparse_categorical_crossentropy", metrics=["accuracy"])
-    history = model.fit(Batches(x_train, y_train, args.batch_size, True, args.seed),
-                        validation_data=Batches(x_val, y_val, args.batch_size, False),
-                        epochs=args.epochs, verbose=2).history
+    # Progress is saved after every epoch. If the session is cut off, the same command
+    # continues from the last finished epoch.
+    name = f"{args.tag}_{args.per_class or 'all'}perclass_seed{args.seed}"
+    os.makedirs(args.out, exist_ok=True)
+    history_file = os.path.join(args.out, name + "_history.csv")
+    model.fit(Batches(x_train, y_train, args.batch_size, True, args.seed),
+              validation_data=Batches(x_val, y_val, args.batch_size, False),
+              epochs=args.epochs, verbose=2,
+              callbacks=[keras.callbacks.CSVLogger(history_file, append=True),
+                         keras.callbacks.BackupAndRestore(os.path.join(args.out, "checkpoint_" + name))])
+    with open(history_file, newline="") as f:
+        last = list(csv.DictReader(f))[-1]
 
     # The paper does not mention keeping the best epoch, so the last epoch is tested
     pred = model.predict(Batches(x_test, y_test, args.batch_size, False), verbose=0).argmax(1)
     p, r, f1, _ = precision_recall_fscore_support(y_test, pred, average="macro", zero_division=0)
     result = dict(vars(args), parameters=model.count_params(), n_train=len(y_train), n_val=len(y_val),
-                  n_test=len(y_test), train_accuracy=history["accuracy"][-1], val_accuracy=history["val_accuracy"][-1],
+                  n_test=len(y_test), train_accuracy=float(last["accuracy"]), val_accuracy=float(last["val_accuracy"]),
                   test_accuracy=accuracy_score(y_test, pred), test_precision=p, test_recall=r, test_f1=f1,
                   minutes=(time.time() - start) / 60)
     print(classification_report(y_test, pred, digits=4, zero_division=0))
     print(json.dumps(result, indent=2))
 
-    name = f"{args.tag}_{args.per_class or 'all'}perclass_seed{args.seed}"
-    os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, name + ".json"), "w") as f:
         json.dump(result, f, indent=2)
-    keys = ["loss", "accuracy", "val_loss", "val_accuracy"]
-    with open(os.path.join(args.out, name + "_history.csv"), "w", newline="") as f:
-        csv.writer(f).writerows([["epoch"] + keys] + [[e + 1] + [history[k][e] for k in keys]
-                                                       for e in range(args.epochs)])
 
 
 if __name__ == "__main__":

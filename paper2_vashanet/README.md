@@ -34,6 +34,6 @@ Not run yet. To be filled from the notebook's logs.
 So far the code has only been tested on a CPU, with compound characters from CMATERdb 3.1.3.1 as a stand-in. That test shows that the code runs and the network learns. It is not a result.
 
 ## Run it
-Open `vashanet_kaggle.ipynb` in Kaggle with a GPU and follow its first cell. Or locally:
+Upload `vashanet_colab.ipynb` to Google Colab, choose a T4 GPU and follow its first cell. Or locally:
 
     python vashanet.py --data PATH --seed 1
