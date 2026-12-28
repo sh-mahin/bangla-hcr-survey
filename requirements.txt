@@ -1,0 +1,6 @@
+tensorflow>=2.16
+scikit-learn
+scikit-image
+opencv-python-headless
+joblib
+numpy
