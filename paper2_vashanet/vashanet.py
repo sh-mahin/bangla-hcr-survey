@@ -3,7 +3,7 @@
 Task: classify the 50 basic Bangla handwritten characters with a plain CNN.
 The authors published no code, so the network is rebuilt from Table 3 of the paper.
 """
-import argparse, csv, json, os, sys, time
+import argparse, csv, hashlib, json, os, sys, time
 
 import cv2
 import numpy as np
@@ -34,28 +34,38 @@ def preprocess(gray, size):
     return cv2.resize(gray, (size, size), interpolation=cv2.INTER_AREA)
 
 
-def find_class_root(root):
-    """Find the folder that holds the class folders 1, 2, 3, ... (works for nested unzips)."""
-    for folder, subfolders, _ in os.walk(root):
-        if {str(i) for i in range(1, 51)} <= set(subfolders):
-            return folder
-    sys.exit(f"No folder with class folders 1..50 found under {root}")
+def find_class_roots(root):
+    """Find every folder that holds the class folders 1, 2, 3, ... Some copies of the
+    dataset on Kaggle are split into train/ and test/, so there can be more than one."""
+    wanted = {str(i) for i in range(1, 51)}
+    roots = [folder for folder, subfolders, _ in os.walk(root) if wanted <= set(subfolders)]
+    if not roots:
+        sys.exit(f"No folder with class folders 1..50 found under {root}")
+    return sorted(roots)
 
 
 def load_images(root, per_class, size, seed):
     """BanglaLekha-Isolated: folders 1-50 are the basic characters (51-84 are not used)."""
-    root = find_class_root(root)
+    roots = find_class_roots(root)
     rng = np.random.default_rng(seed)
-    images, labels, unreadable = [], [], 0
+    images, labels, seen, unreadable, repeated = [], [], set(), 0, 0
     for c in range(1, 51):
-        folder = os.path.join(root, str(c))
-        names = sorted(n for n in os.listdir(folder) if n.lower().endswith((".png", ".jpg", ".bmp")))
-        rng.shuffle(names)
+        files = sorted(os.path.join(r, str(c), n) for r in roots for n in os.listdir(os.path.join(r, str(c)))
+                       if n.lower().endswith((".png", ".jpg", ".bmp")))
+        rng.shuffle(files)
         kept = 0
-        for name in names:
+        for path in files:
             if per_class and kept == per_class:
                 break
-            gray = cv2.imread(os.path.join(folder, name), cv2.IMREAD_GRAYSCALE)
+            with open(path, "rb") as f:
+                data = f.read()
+            # The same file twice could land in both train and test, so keep one copy
+            key = hashlib.md5(data).digest()
+            if key in seen:
+                repeated += 1
+                continue
+            seen.add(key)
+            gray = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE) if data else None
             if gray is None:
                 unreadable += 1
                 continue
@@ -64,7 +74,8 @@ def load_images(root, per_class, size, seed):
             kept += 1
         if per_class and kept < per_class:
             print(f"warning: class {c} has only {kept} images")
-    print(f"loaded {len(labels)} images from {root}, skipped {unreadable} unreadable")
+    print(f"loaded {len(labels)} images from {roots}")
+    print(f"skipped {unreadable} unreadable and {repeated} repeated files")
     return np.array(images, dtype="uint8"), np.array(labels)
 
 
