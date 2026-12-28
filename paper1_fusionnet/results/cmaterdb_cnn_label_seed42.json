@@ -1,0 +1,24 @@
+{
+  "features": "cnn",
+  "knn_column": "label",
+  "seed": 42,
+  "dataset": "CMATERdb 3.1.1",
+  "epochs": 20,
+  "n_train": 4800,
+  "n_test": 1200,
+  "cnn_alone_test_accuracy": 0.9625,
+  "knn_alone_test_accuracy": 0.9733333333333334,
+  "cv_folds": [
+    0.9958333333333333,
+    0.9927083333333333,
+    0.9989583333333333,
+    0.9979166666666667,
+    0.9947916666666666
+  ],
+  "cv_mean": 0.9960416666666667,
+  "cv_std": 0.0022243913025065238,
+  "test_accuracy": 0.9725,
+  "test_macro_f1": 0.9724375437269938,
+  "final_equals_knn_guess": 0.9958333333333333,
+  "minutes": 1.764004123210907
+}

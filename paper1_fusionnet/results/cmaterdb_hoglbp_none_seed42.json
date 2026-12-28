@@ -1,0 +1,23 @@
+{
+  "features": "hoglbp",
+  "knn_column": "none",
+  "seed": 42,
+  "dataset": "CMATERdb 3.1.1",
+  "epochs": 20,
+  "n_train": 4800,
+  "n_test": 1200,
+  "knn_alone_test_accuracy": 0.9333333333333333,
+  "cv_folds": [
+    0.9604166666666667,
+    0.9645833333333333,
+    0.9666666666666667,
+    0.9635416666666666,
+    0.95625
+  ],
+  "cv_mean": 0.9622916666666667,
+  "cv_std": 0.0036324157862838782,
+  "test_accuracy": 0.9641666666666666,
+  "test_macro_f1": 0.9641426807179331,
+  "final_equals_knn_guess": 0.935,
+  "minutes": 1.2849924484888713
+}
