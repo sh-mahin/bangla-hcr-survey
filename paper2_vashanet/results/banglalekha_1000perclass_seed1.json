@@ -1,0 +1,22 @@
+{
+  "data": "/content/data",
+  "per_class": 1000,
+  "epochs": 15,
+  "batch_size": 24,
+  "lr": 0.0008,
+  "size": 224,
+  "seed": 1,
+  "out": "/content/drive/MyDrive/bangla_hcr/vashanet/results",
+  "tag": "banglalekha",
+  "parameters": 1035794,
+  "n_train": 40000,
+  "n_val": 5000,
+  "n_test": 5000,
+  "train_accuracy": 0.9693499803543091,
+  "val_accuracy": 0.9287999868392944,
+  "test_accuracy": 0.9258,
+  "test_precision": 0.9273708382392799,
+  "test_recall": 0.9258000000000002,
+  "test_f1": 0.9258387621217422,
+  "minutes": 74.47834477821986
+}

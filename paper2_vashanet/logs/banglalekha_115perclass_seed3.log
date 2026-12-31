@@ -1,0 +1,255 @@
+loaded 5750 images from ['/content/data/BanglaLekha-Isolated/Images']
+skipped 0 unreadable and 0 repeated files
+train 4600  validation 575  test 575
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798629073.429185   29651 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+Model: "vashanet"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ conv2d (Conv2D)                 │ (None, 224, 224, 16)   │         1,216 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 224, 224, 32)   │        12,832 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 224, 224, 64)   │        51,264 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 112, 112, 64)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 112, 112, 32)   │        18,464 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_4 (Conv2D)               │ (None, 112, 112, 32)   │         9,248 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 112, 112, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 56, 56, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 28, 28, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_5 (Conv2D)               │ (None, 28, 28, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_6 (Conv2D)               │ (None, 28, 28, 64)     │        36,928 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 28, 28, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_3 (MaxPooling2D)  │ (None, 14, 14, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_4 (MaxPooling2D)  │ (None, 7, 7, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_7 (Conv2D)               │ (None, 7, 7, 128)      │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_8 (Conv2D)               │ (None, 7, 7, 128)      │       147,584 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 7, 7, 128)      │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_5 (MaxPooling2D)  │ (None, 3, 3, 128)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ flatten (Flatten)               │ (None, 1152)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 512)            │       590,336 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 512)            │         2,048 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 512)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 128)            │        65,664 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_4           │ (None, 128)            │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 50)             │         6,450 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 1,035,794 (3.95 MB)
+ Trainable params: 1,034,066 (3.94 MB)
+ Non-trainable params: 1,728 (6.75 KB)
+Epoch 1/50
+W0000 00:00:1798629086.929687   29797 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W0000 00:00:1798629089.611106   29797 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W0000 00:00:1798629092.963152   29797 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W0000 00:00:1798629093.783835   29797 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W0000 00:00:1798629105.543645   29778 prefetch_dataset_op.cc:476] SEVERE STARVATION: Element UID 1798629079550243392 in buffer 'PrefetchDataset/_4' sat unconsumed for 25.9616 seconds!
+W0000 00:00:1798629142.741074   30441 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W0000 00:00:1798629159.814902   29778 prefetch_dataset_op.cc:476] SEVERE STARVATION: Element UID 1798629136711606311 in buffer 'PrefetchDataset/_4' sat unconsumed for 23.0743 seconds!
+192/192 - 100s - 519ms/step - accuracy: 0.2180 - loss: 3.1247 - val_accuracy: 0.0870 - val_loss: 3.9048
+Epoch 2/50
+192/192 - 79s - 412ms/step - accuracy: 0.5048 - loss: 1.7601 - val_accuracy: 0.2974 - val_loss: 2.6641
+Epoch 3/50
+192/192 - 32s - 169ms/step - accuracy: 0.6654 - loss: 1.2304 - val_accuracy: 0.6087 - val_loss: 1.3625
+Epoch 4/50
+192/192 - 33s - 173ms/step - accuracy: 0.7267 - loss: 0.9736 - val_accuracy: 0.7078 - val_loss: 1.1181
+Epoch 5/50
+192/192 - 33s - 173ms/step - accuracy: 0.7750 - loss: 0.7831 - val_accuracy: 0.8087 - val_loss: 0.7255
+Epoch 6/50
+192/192 - 33s - 174ms/step - accuracy: 0.8146 - loss: 0.6500 - val_accuracy: 0.6957 - val_loss: 1.2057
+Epoch 7/50
+192/192 - 34s - 176ms/step - accuracy: 0.8457 - loss: 0.5340 - val_accuracy: 0.7739 - val_loss: 0.9123
+Epoch 8/50
+192/192 - 33s - 174ms/step - accuracy: 0.8689 - loss: 0.4558 - val_accuracy: 0.7496 - val_loss: 0.8990
+Epoch 9/50
+192/192 - 33s - 173ms/step - accuracy: 0.8893 - loss: 0.3758 - val_accuracy: 0.8313 - val_loss: 0.6455
+Epoch 10/50
+192/192 - 33s - 173ms/step - accuracy: 0.9124 - loss: 0.2925 - val_accuracy: 0.8174 - val_loss: 0.7497
+Epoch 11/50
+192/192 - 33s - 173ms/step - accuracy: 0.9246 - loss: 0.2482 - val_accuracy: 0.8052 - val_loss: 0.7553
+Epoch 12/50
+192/192 - 34s - 176ms/step - accuracy: 0.9376 - loss: 0.2169 - val_accuracy: 0.8348 - val_loss: 0.6276
+Epoch 13/50
+192/192 - 33s - 174ms/step - accuracy: 0.9487 - loss: 0.1794 - val_accuracy: 0.8383 - val_loss: 0.6369
+Epoch 14/50
+192/192 - 33s - 174ms/step - accuracy: 0.9572 - loss: 0.1490 - val_accuracy: 0.8365 - val_loss: 0.6800
+Epoch 15/50
+192/192 - 34s - 175ms/step - accuracy: 0.9589 - loss: 0.1376 - val_accuracy: 0.8226 - val_loss: 0.7418
+Epoch 16/50
+192/192 - 33s - 173ms/step - accuracy: 0.9511 - loss: 0.1588 - val_accuracy: 0.8365 - val_loss: 0.6198
+Epoch 17/50
+192/192 - 33s - 174ms/step - accuracy: 0.9624 - loss: 0.1226 - val_accuracy: 0.8557 - val_loss: 0.6556
+Epoch 18/50
+192/192 - 34s - 176ms/step - accuracy: 0.9698 - loss: 0.1031 - val_accuracy: 0.8330 - val_loss: 0.7055
+Epoch 19/50
+192/192 - 33s - 174ms/step - accuracy: 0.9754 - loss: 0.0912 - val_accuracy: 0.8104 - val_loss: 0.8235
+Epoch 20/50
+192/192 - 33s - 173ms/step - accuracy: 0.9793 - loss: 0.0765 - val_accuracy: 0.8522 - val_loss: 0.7132
+Epoch 21/50
+192/192 - 34s - 175ms/step - accuracy: 0.9689 - loss: 0.1049 - val_accuracy: 0.8070 - val_loss: 0.8451
+Epoch 22/50
+192/192 - 33s - 173ms/step - accuracy: 0.9626 - loss: 0.1084 - val_accuracy: 0.8174 - val_loss: 0.8877
+Epoch 23/50
+192/192 - 33s - 174ms/step - accuracy: 0.9657 - loss: 0.1110 - val_accuracy: 0.8174 - val_loss: 0.7590
+Epoch 24/50
+192/192 - 34s - 176ms/step - accuracy: 0.9722 - loss: 0.0902 - val_accuracy: 0.8174 - val_loss: 0.8193
+Epoch 25/50
+192/192 - 33s - 173ms/step - accuracy: 0.9654 - loss: 0.1047 - val_accuracy: 0.7843 - val_loss: 0.9738
+Epoch 26/50
+192/192 - 33s - 174ms/step - accuracy: 0.9776 - loss: 0.0778 - val_accuracy: 0.8435 - val_loss: 0.7848
+Epoch 27/50
+192/192 - 33s - 173ms/step - accuracy: 0.9793 - loss: 0.0668 - val_accuracy: 0.8452 - val_loss: 0.7063
+Epoch 28/50
+192/192 - 33s - 174ms/step - accuracy: 0.9741 - loss: 0.0792 - val_accuracy: 0.8470 - val_loss: 0.7848
+Epoch 29/50
+192/192 - 33s - 174ms/step - accuracy: 0.9854 - loss: 0.0511 - val_accuracy: 0.8609 - val_loss: 0.6545
+Epoch 30/50
+192/192 - 33s - 174ms/step - accuracy: 0.9763 - loss: 0.0744 - val_accuracy: 0.8087 - val_loss: 0.9058
+Epoch 31/50
+192/192 - 41s - 215ms/step - accuracy: 0.9759 - loss: 0.0779 - val_accuracy: 0.8313 - val_loss: 0.8534
+Epoch 32/50
+192/192 - 34s - 175ms/step - accuracy: 0.9785 - loss: 0.0721 - val_accuracy: 0.7652 - val_loss: 1.0076
+Epoch 33/50
+192/192 - 33s - 173ms/step - accuracy: 0.9704 - loss: 0.0892 - val_accuracy: 0.8435 - val_loss: 0.7269
+Epoch 34/50
+192/192 - 34s - 175ms/step - accuracy: 0.9783 - loss: 0.0740 - val_accuracy: 0.8157 - val_loss: 0.8385
+Epoch 35/50
+192/192 - 34s - 175ms/step - accuracy: 0.9796 - loss: 0.0618 - val_accuracy: 0.8487 - val_loss: 0.7459
+Epoch 36/50
+192/192 - 33s - 174ms/step - accuracy: 0.9796 - loss: 0.0576 - val_accuracy: 0.8278 - val_loss: 0.7250
+Epoch 37/50
+192/192 - 33s - 174ms/step - accuracy: 0.9815 - loss: 0.0568 - val_accuracy: 0.8313 - val_loss: 0.8593
+Epoch 38/50
+192/192 - 34s - 175ms/step - accuracy: 0.9770 - loss: 0.0708 - val_accuracy: 0.8452 - val_loss: 0.7415
+Epoch 39/50
+192/192 - 34s - 175ms/step - accuracy: 0.9859 - loss: 0.0459 - val_accuracy: 0.8383 - val_loss: 0.7880
+Epoch 40/50
+192/192 - 33s - 173ms/step - accuracy: 0.9824 - loss: 0.0612 - val_accuracy: 0.8209 - val_loss: 0.8456
+Epoch 41/50
+192/192 - 34s - 178ms/step - accuracy: 0.9848 - loss: 0.0506 - val_accuracy: 0.8522 - val_loss: 0.8432
+Epoch 42/50
+192/192 - 33s - 174ms/step - accuracy: 0.9859 - loss: 0.0405 - val_accuracy: 0.8400 - val_loss: 0.8091
+Epoch 43/50
+192/192 - 33s - 174ms/step - accuracy: 0.9846 - loss: 0.0511 - val_accuracy: 0.8470 - val_loss: 0.8398
+Epoch 44/50
+192/192 - 33s - 174ms/step - accuracy: 0.9915 - loss: 0.0286 - val_accuracy: 0.8330 - val_loss: 0.7903
+Epoch 45/50
+192/192 - 33s - 174ms/step - accuracy: 0.9909 - loss: 0.0312 - val_accuracy: 0.8626 - val_loss: 0.7559
+Epoch 46/50
+192/192 - 33s - 173ms/step - accuracy: 0.9917 - loss: 0.0306 - val_accuracy: 0.8383 - val_loss: 0.8662
+Epoch 47/50
+192/192 - 34s - 175ms/step - accuracy: 0.9889 - loss: 0.0399 - val_accuracy: 0.8365 - val_loss: 0.9430
+Epoch 48/50
+192/192 - 33s - 174ms/step - accuracy: 0.9850 - loss: 0.0479 - val_accuracy: 0.8365 - val_loss: 0.8634
+Epoch 49/50
+192/192 - 33s - 173ms/step - accuracy: 0.9883 - loss: 0.0382 - val_accuracy: 0.8383 - val_loss: 0.8579
+Epoch 50/50
+192/192 - 33s - 173ms/step - accuracy: 0.9900 - loss: 0.0353 - val_accuracy: 0.8452 - val_loss: 0.9530
+              precision    recall  f1-score   support
+
+           0     0.8462    0.9167    0.8800        12
+           1     1.0000    0.9167    0.9565        12
+           2     0.7857    0.9167    0.8462        12
+           3     0.8571    1.0000    0.9231        12
+           4     0.7143    0.4545    0.5556        11
+           5     0.6471    0.9167    0.7586        12
+           6     0.6875    1.0000    0.8148        11
+           7     0.9167    1.0000    0.9565        11
+           8     1.0000    0.7500    0.8571        12
+           9     0.8889    0.7273    0.8000        11
+          10     0.7857    0.9167    0.8462        12
+          11     0.9000    0.8182    0.8571        11
+          12     0.8182    0.8182    0.8182        11
+          13     1.0000    1.0000    1.0000        11
+          14     0.9167    0.9167    0.9167        12
+          15     0.9091    0.9091    0.9091        11
+          16     0.9091    0.9091    0.9091        11
+          17     0.8000    1.0000    0.8889        12
+          18     0.9167    1.0000    0.9565        11
+          19     0.9167    0.9167    0.9167        12
+          20     1.0000    1.0000    1.0000        12
+          21     0.8000    0.6667    0.7273        12
+          22     0.9091    0.8333    0.8696        12
+          23     0.6875    1.0000    0.8148        11
+          24     0.7333    0.9167    0.8148        12
+          25     0.7857    1.0000    0.8800        11
+          26     0.8333    0.8333    0.8333        12
+          27     0.7143    0.9091    0.8000        11
+          28     1.0000    0.9091    0.9524        11
+          29     0.9000    0.7500    0.8182        12
+          30     0.8462    1.0000    0.9167        11
+          31     1.0000    0.7273    0.8421        11
+          32     0.9167    0.9167    0.9167        12
+          33     1.0000    0.9167    0.9565        12
+          34     1.0000    0.5455    0.7059        11
+          35     0.5000    0.9167    0.6471        12
+          36     0.8750    0.6364    0.7368        11
+          37     0.9167    1.0000    0.9565        11
+          38     1.0000    0.9167    0.9565        12
+          39     0.7500    0.2727    0.4000        11
+          40     0.8889    0.7273    0.8000        11
+          41     1.0000    0.5833    0.7368        12
+          42     1.0000    0.7500    0.8571        12
+          43     0.9167    0.9167    0.9167        12
+          44     1.0000    0.9167    0.9565        12
+          45     1.0000    1.0000    1.0000        11
+          46     0.9167    1.0000    0.9565        11
+          47     1.0000    0.9091    0.9524        11
+          48     1.0000    1.0000    1.0000        11
+          49     0.9091    0.8333    0.8696        12
+
+    accuracy                         0.8626       575
+   macro avg     0.8803    0.8621    0.8592       575
+weighted avg     0.8802    0.8626    0.8595       575
+
+{
+  "data": "/content/data",
+  "per_class": 115,
+  "epochs": 50,
+  "batch_size": 24,
+  "lr": 0.0008,
+  "size": 224,
+  "seed": 3,
+  "out": "/content/drive/MyDrive/bangla_hcr/vashanet/results",
+  "tag": "banglalekha",
+  "parameters": 1035794,
+  "n_train": 4600,
+  "n_val": 575,
+  "n_test": 575,
+  "train_accuracy": 0.9900000095367432,
+  "val_accuracy": 0.8452174067497253,
+  "test_accuracy": 0.8626086956521739,
+  "test_precision": 0.8802909378203495,
+  "test_recall": 0.8621212121212121,
+  "test_f1": 0.8591520903316977,
+  "minutes": 30.025865213076273
+}
